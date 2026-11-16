@@ -1,0 +1,75 @@
+import { useLocalSearchParams, router } from 'expo-router';
+import {
+  SafeAreaView,
+  Text,
+  View,
+  Pressable,
+  StyleSheet,
+} from 'react-native';
+
+export default function ClassDetailScreen() {
+  const { subject, room, time } = useLocalSearchParams<{
+    subject: string;
+    room: string;
+    time: string;
+  }>();
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <Pressable onPress={() => router.back()}>
+        <Text style={styles.back}>‹ Back</Text>
+      </Pressable>
+
+      <View style={styles.card}>
+        <Text style={styles.icon}>📚</Text>
+
+        <Text style={styles.title}>
+          {subject}
+        </Text>
+
+        <Text style={styles.info}>
+          Classroom: {room}
+        </Text>
+
+        <Text style={styles.info}>
+          Schedule: {time}
+        </Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+    padding: 24,
+  },
+  back: {
+    color: '#4F46E5',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  card: {
+    marginTop: 30,
+    backgroundColor: '#FFFFFF',
+    padding: 24,
+    borderRadius: 18,
+    alignItems: 'center',
+  },
+  icon: {
+    fontSize: 50,
+    marginBottom: 16,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#0F172A',
+    marginBottom: 20,
+  },
+  info: {
+    fontSize: 16,
+    color: '#475569',
+    marginBottom: 12,
+  },
+});

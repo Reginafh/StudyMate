@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import {
   Alert,
@@ -167,21 +168,40 @@ export default function HomeScreen() {
         </Text>
 
         {classes.map(item => (
-          <View key={item.id} style={styles.card}>
-            <Text style={styles.emoji}>📚</Text>
-            <View style={styles.cardInfo}>
-              <Text style={styles.cardTitle}>
-                {item.subject}
-              </Text>
-              <Text style={styles.muted}>
-                {item.room}
-              </Text>
-              <Text style={styles.classTime}>
-                {item.time}
-              </Text>
-            </View>
-          </View>
-        ))}
+          <Pressable
+            key={item.id}
+            style={styles.card}
+            onPress={() =>
+              router.push({
+                pathname: "/class-detail.txt",
+                params: {
+                  id: item.id,
+                  subject: item.subject,
+                  room: item.room,
+                  time: item.time,
+                },
+              })
+            }
+          >
+    <Text style={styles.emoji}>📚</Text>
+
+    <View style={styles.cardInfo}>
+      <Text style={styles.cardTitle}>
+        {item.subject}
+      </Text>
+
+      <Text style={styles.muted}>
+        {item.room}
+      </Text>
+
+      <Text style={styles.classTime}>
+        {item.time}
+      </Text>
+    </View>
+
+    <Text style={styles.classTime}>›</Text>
+  </Pressable>
+))}
 
         <View style={styles.taskHeading}>
           <Text style={styles.sectionTitle}>My Tasks</Text>
