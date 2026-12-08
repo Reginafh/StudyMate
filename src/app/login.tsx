@@ -17,10 +17,13 @@ export default function App() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false); 
 
   const router = useRouter();
 
   const handleLogin = () => {
+    const cleanUsername = username.trim();
+
     if (!username.trim() || !password) {
       Alert.alert(
         'Login Gagal',
@@ -29,13 +32,21 @@ export default function App() {
       return;
     }
 
+    router.replace({
+      pathname : '/home',
+      params : {
+        username: cleanUsername,
+      },
+    });
+
     router.replace('/home' as any);
 
-    // // Demo UI saja: belum terhubung ke backend.
-    // Alert.alert(
-    //   'Input Berhasil',
-    //   `Username: ${username.trim()}\n\nLogin masih berupa demo. Autentikasi belum terhubung.`
-    // );
+
+    // Demo UI saja: belum terhubung ke backend.
+    Alert.alert(
+      'Input Berhasil',
+      `Username: ${username.trim()}\n\nLogin masih berupa demo. Autentikasi belum terhubung.`
+    );
   };
 
   return (
@@ -117,6 +128,39 @@ export default function App() {
           </View>
 
           <Pressable
+            onPress={() => setRememberMe(!rememberMe)}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginBottom: 18,
+            }}
+          >
+            <View
+    style={{
+      width: 20,
+      height: 20,
+      borderWidth: 1.5,
+      borderColor: '#4F46E5',
+      borderRadius: 5,
+      marginRight: 10,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: rememberMe ? '#4F46E5' : '#FFFFFF',
+    }}
+  >
+    {rememberMe && (
+      <Text style={{ color: '#FFFFFF', fontWeight: 'bold' }}>
+        ✓
+      </Text>
+    )}
+  </View>
+
+  <Text style={{ color: '#64748B', fontSize: 13 }}>
+    Ingat saya di perangkat ini
+  </Text>
+</Pressable>
+
+          <Pressable
             style={({ pressed }) => [
               styles.loginButton,
               pressed && styles.buttonPressed,
@@ -125,6 +169,22 @@ export default function App() {
             accessibilityRole="button"
           >
             <Text style={styles.loginButtonText}>Login</Text>
+          </Pressable>
+
+          <Pressable
+            style={({ pressed }) => [
+              styles.ssoButton,
+              pressed && styles.buttonPressed,
+            ]}
+            onPress={() =>
+              Alert.alert(
+                'SSO Kampus',
+                'Fitur SSO Kampus belum tersedia.'
+              )
+            }
+            accessibilityRole="button"
+          >
+            <Text style={styles.ssoButtonText}>SSO Kampus</Text>
           </Pressable>
 
           <Text style={styles.footer}>
@@ -250,6 +310,21 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
   },
+  ssoButton: {
+  backgroundColor: '#FFFFFF',
+  minHeight: 54,
+  borderRadius: 12,
+  borderWidth: 1,
+  borderColor: '#4F46E5',
+  alignItems: 'center',
+  justifyContent: 'center',
+  marginTop: 12,
+},
+ssoButtonText: {
+  color: '#4F46E5',
+  fontSize: 16,
+  fontWeight: '700',
+},
   footer: {
     textAlign: 'center',
     color: '#94A3B8',
