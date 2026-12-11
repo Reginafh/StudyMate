@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
 import {
   Alert,
@@ -12,6 +13,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { auth } from '../config/firebaseConfig';
 
 export default function App() {
   const [username, setUsername] = useState('');
@@ -21,43 +23,59 @@ export default function App() {
 
   const router = useRouter();
 
-  const handleLogin = () => {
-    const cleanUsername = username.trim();
+  
+const handleLogin = async () => {
+  const cleanUsername = username.trim().toLowerCase();
 
-    if (!username.trim() || !password) {
-      Alert.alert(
-        'Login Gagal',
-        'Username dan password wajib diisi.'
-      );
-      return;
-    }
-
-    router.replace({
-      pathname : '/home',
-      params : {
-        username: cleanUsername,
-      },
-    });
-
-    router.replace('/home' as any);
-
-
-    // Demo UI saja: belum terhubung ke backend.
+  if (!cleanUsername || !password) {
     Alert.alert(
-      'Input Berhasil',
-      `Username: ${username.trim()}\n\nLogin masih berupa demo. Autentikasi belum terhubung.`
+      'Login Gagal',
+      'Username dan password wajib diisi.'
     );
-  };
+    return;
+  }
+
+  // Konversi username menjadi email internal Firebase
+  const email = `${cleanUsername}@studymate-demo.com`;
+
+  try {
+    const userCredential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    console.log('Firebase login berhasil:', userCredential.user.uid);
+
+    Alert.alert(
+      'Login Berhasil',
+      `Selamat datang, ${cleanUsername}!`,
+      [
+        {
+          text: 'OK',
+          onPress: () => router.replace('/home'),
+        },
+      ]
+    );
+
+  } catch (error: any) {
+  console.log('Firebase Error Code:', error.code);
+  console.log('Firebase Error Message:', error.message);
+
+  Alert.alert(
+    'Login Gagal',
+    `Kode error: ${error.code}`
+  );
+}
+};
+
 
   return (
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <StatusBar
-        barStyle="dark-content"
-        backgroundColor ="#EEF2FF"
-      />
+      <StatusBar barStyle="dark-content" />
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}
