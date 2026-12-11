@@ -89,3 +89,5 @@ Penjelasan App:
 3. Dalam halaman schedule para murid dapat melihat kelas apa aja yang akan datang atau hari itu dan minggu tersebut dan murid-murid dapat menambahkan rencana pribadi mereka didalamnya saat waktu luang seperti study grup atau pengingat akan tugas yang perlu dikerjakan.
 4. Para murid dapat mengetahui tugas-tugas mata pelajaran atau mata kuliah apa yang deadlinenya minggu itu dan mana aja yang belum dikerjakan, belum selesai dan sudah selesai dikerjakan dan dikumpulkan untuk tugas yang onlinenya kalau untuk tugas offline atau onsitenya tinggal bawa buku atau hasil jadi tugas ke kelas saat hari-h nya.
 5. Aplikasinya untuk saat ini baru bersifat demo dan untuk mahasiswa kampus dan masih dalam tahap pengembangan, dan mungkin akan menambahkan fitur tambahan lainnya kedepannya tapi tidak tau. 
+
+Link Video Autentication Login Firebase : https://youtu.be/tNyL-Gsbl0A 
